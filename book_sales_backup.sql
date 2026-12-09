@@ -6,9 +6,9 @@ USE book_sales;
 SHOW TABLES;
 DESCRIBE books;
 
--- Top 10 authors by gross sales
-USE book_sales;
 
+USE book_sales;
+-- Top 10 authors by gross sales
 SELECT
     Author,
     SUM(`gross sales`) AS Total_Gross_Sales
@@ -16,3 +16,21 @@ FROM books
 GROUP BY Author
 ORDER BY Total_Gross_Sales DESC
 LIMIT 10;
+
+-- Top 10 best-selling books:
+SELECT
+    `Book Name`,
+    SUM(`units sold`) AS Total_Units_Sold
+FROM books
+GROUP BY `Book Name`
+ORDER BY Total_Units_Sold DESC
+LIMIT 10;
+
+-- Best-selling publishing years.
+SELECT
+    `Publishing Year`,
+    SUM(`units sold`) AS Total_Units_Sold
+FROM books
+GROUP BY `Publishing Year`
+ORDER BY Total_Units_Sold DESC
+LIMIT 5;
