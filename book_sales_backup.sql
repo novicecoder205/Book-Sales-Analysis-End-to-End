@@ -34,3 +34,12 @@ FROM books
 GROUP BY `Publishing Year`
 ORDER BY Total_Units_Sold DESC
 LIMIT 5;
+
+-- Authors with high sales but relatively low revenue
+SELECT
+    Author,
+    SUM(`units sold`) AS Total_Units_Sold,
+    SUM(`gross sales`) AS Total_Gross_Sales
+FROM books
+GROUP BY Author
+ORDER BY Total_Units_Sold DESC;
