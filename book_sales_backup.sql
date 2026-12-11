@@ -52,3 +52,12 @@ FROM books
 GROUP BY `Book Name`
 ORDER BY Total_Units_Sold DESC
 LIMIT 10;
+
+-- Bottom 10 performing books:
+SELECT
+    `Book Name`,
+    SUM(`units sold`) AS Total_Units_Sold
+FROM books
+GROUP BY `Book Name`
+ORDER BY Total_Units_Sold ASC
+LIMIT 10;
