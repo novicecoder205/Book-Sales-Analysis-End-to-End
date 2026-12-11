@@ -70,3 +70,21 @@ SELECT
 FROM books
 GROUP BY genre
 ORDER BY Total_Gross_Sales DESC;
+
+-- Which publishers generate the highest publisher revenue?
+SELECT
+    Publisher,
+    SUM(`publisher revenue`) AS Total_Publisher_Revenue
+FROM books
+GROUP BY Publisher
+ORDER BY Total_Publisher_Revenue DESC
+LIMIT 10;
+
+-- Which authors have the highest average book prices?
+SELECT
+    Author,
+    ROUND(AVG(`sale price`), 2) AS Average_Book_Price
+FROM books
+GROUP BY Author
+ORDER BY Average_Book_Price DESC
+LIMIT 10;
