@@ -43,3 +43,12 @@ SELECT
 FROM books
 GROUP BY Author
 ORDER BY Total_Units_Sold DESC;
+
+-- Top 10 performing books
+SELECT
+    `Book Name`,
+    SUM(`units sold`) AS Total_Units_Sold
+FROM books
+GROUP BY `Book Name`
+ORDER BY Total_Units_Sold DESC
+LIMIT 10;
