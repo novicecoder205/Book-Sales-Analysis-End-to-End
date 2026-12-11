@@ -61,3 +61,12 @@ FROM books
 GROUP BY `Book Name`
 ORDER BY Total_Units_Sold ASC
 LIMIT 10;
+
+-- Which genres generate the highest gross sales?
+SELECT
+    genre,
+    SUM(`gross sales`) AS Total_Gross_Sales,
+    SUM(`units sold`) AS Total_Units_Sold
+FROM books
+GROUP BY genre
+ORDER BY Total_Gross_Sales DESC;
