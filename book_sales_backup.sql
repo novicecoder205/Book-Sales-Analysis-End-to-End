@@ -88,3 +88,12 @@ FROM books
 GROUP BY Author
 ORDER BY Average_Book_Price DESC
 LIMIT 10;
+
+-- Which publishers generate the highest publisher revenue?
+SELECT
+    Publisher,
+    SUM(`publisher revenue`) AS Total_Publisher_Revenue
+FROM books
+GROUP BY Publisher
+ORDER BY Total_Publisher_Revenue DESC
+LIMIT 10;
