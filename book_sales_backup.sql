@@ -98,4 +98,4 @@ GROUP BY Publisher
 ORDER BY Total_Publisher_Revenue DESC
 LIMIT 10;
 
--- Finish
+-- Finish.
